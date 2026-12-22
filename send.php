@@ -37,7 +37,7 @@ if (!$error){
 
 		if ($sending) {
 				// If the message is sent we output a string to use it
-				echo "SENDING..";
+				echo "SENDING";
 			} else {
 				// Display Error Message
 				echo $errorMessage;

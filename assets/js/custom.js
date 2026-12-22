@@ -191,11 +191,12 @@ $(function () {
     classStartWith = 'pt-page-m* pt-page-s* pt-page-f* pt-page-r* pt-page-d* pt-page-o*';
 
 
-    $('#menu a:not(.loading),.goToSec').on("click", function (event) {
+    $('#menu a,.goToSec').on("click", function (event) {
+        event.preventDefault();
+        if ($(this).hasClass('loading')) { return; }
         console.log(next_anim);
         var sec = $(this).attr('href');
         var hash = this.hash;
-        event.preventDefault();
 
         $('#menu a[href="'+sec+'"]').addClass('active_item').parent().siblings().find('a').removeClass('active_item');
         if (check_screen() === "mobile_screen") {
@@ -248,7 +249,6 @@ $(function () {
                 go_to_right();
                 scroll__top();
                 updateSlick();
-                $(menu__a).addClass('loading');
                 $(sec).addClass('pt-page-current active_sec').siblings().removeClass('pt-page-current active_sec');
                 sectionCenter();
 
@@ -329,7 +329,7 @@ $(function () {
             data: data_string,
 
             success: function (message) {
-                if (message === 'SENDING') {
+                if ($.trim(message) === 'SENDING') {
                     $('.msg_success').fadeIn('slow');
                 } else {
                     $('.msg_error').fadeIn('slow');
